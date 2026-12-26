@@ -37,4 +37,4 @@ itgo067/AIPPT CI 构建 lazycat/Dockerfile.lzc → ghcr.io/itgo067/aippt:<versio
 - `build-image` 成功，公开镜像 `ghcr.io/itgo067/aippt:1.0.1` 可用
 - `lzc-cli appstore copy-image --arch amd64 ghcr.io/itgo067/aippt:1.0.1` 成功 → `registry.lazycat.cloud/u34886459/itgo067/aippt:1c72262d90c6ec5f`
 - 真机 dev 验证通过：`lzc-cli project deploy` / `start` / `log` 无报错，健康端点 `/api/v1/auth/status` 返回 200，已 `lpk uninstall cloud.lazycat.app.aippt`
-- 本仓 `operation=check` 因缺 `LZC_API_TOKEN` 报 `IMAGE_COPY_FAILED ... UNAUTHENTICATED`；补配 Secret 后重跑 `gh workflow run lazycat.yml -f operation=check` 即可验证自动提审链路
+- 已补配 `LZC_API_TOKEN`，`gh workflow run lazycat.yml -f operation=check`（run 51884776336）全链路通过：镜像 copy 成功，`cloud.lazycat.app.aippt` v1.0.1 已提交官方商店审核（published=true, onlineVersion=1.0.0）
