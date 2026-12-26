@@ -30,3 +30,11 @@ itgo067/AIPPT CI 构建 lazycat/Dockerfile.lzc → ghcr.io/itgo067/aippt:<versio
 | `LZC_API_TOKEN` | 开发者中心 PAT，用于自动建应用、上传 LPK、提交审核 |
 
 > `secrets: inherit` 对跨仓库 reusable workflow 无效，必须显式映射 `LZC_API_TOKEN`；已过审应用省略 `stores.official.application` 块。
+
+## 首次全链路状态（2026-12-26）
+
+- fork `itgo067/AIPPT`：`lazycat` 分支已同步上游 `6290292` + 移植补丁，`v1.0.1` 已打 tag
+- `build-image` 成功，公开镜像 `ghcr.io/itgo067/aippt:1.0.1` 可用
+- `lzc-cli appstore copy-image --arch amd64 ghcr.io/itgo067/aippt:1.0.1` 成功 → `registry.lazycat.cloud/u34886459/itgo067/aippt:1c72262d90c6ec5f`
+- 真机 dev 验证通过：`lzc-cli project deploy` / `start` / `log` 无报错，健康端点 `/api/v1/auth/status` 返回 200，已 `lpk uninstall cloud.lazycat.app.aippt`
+- 本仓 `operation=check` 因缺 `LZC_API_TOKEN` 报 `IMAGE_COPY_FAILED ... UNAUTHENTICATED`；补配 Secret 后重跑 `gh workflow run lazycat.yml -f operation=check` 即可验证自动提审链路
