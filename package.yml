@@ -1,0 +1,28 @@
+package: cloud.lazycat.app.aippt
+version: 1.0.0
+name: AIPPT
+description: "AIPPT is a self-hosted AI presentation workspace for generating, editing, managing, and exporting editable PPT and PDF files."
+author: Cherzing
+license: Apache-2.0
+homepage: https://github.com/Cherzing/AIPPT
+min_os_version: 1.5.0
+
+locales:
+  zh:
+    name: AIPPT
+    description: "AIPPT 是一款可私有化部署的 AI 演示文稿生成与编辑平台，支持模板生成、在线编辑、图片替换、PPTX/PDF 导出和多模型配置。"
+    usage: "首次进入会使用懒猫微服账号免密进入。请在设置页配置文本模型、图片生成和联网搜索等服务。运行数据保存在应用私有目录中。"
+  en:
+    name: AIPPT
+    description: "AIPPT is a self-hosted AI presentation platform with template-driven generation, browser editing, image replacement, PPTX/PDF export, and multi-provider model configuration."
+    usage: "Lazycat account headers are used for passwordless access. Configure text, image, and search providers in Settings. Runtime data is stored in the app private directory."
+
+permissions:
+  required:
+    - net.internet
+  optional:
+    - net.lan
+
+unsupported_platforms:
+  - ios
+  - android

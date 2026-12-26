@@ -1,0 +1,59 @@
+application:
+  subdomain: aippt
+  multi_instance: false
+  background_task: false
+  routes:
+    - /=http://aippt-web:80/
+  injects:
+    - id: open-save-chooser
+      on: browser
+      when:
+        - /*
+      do:
+        - src: file:///lzcapp/pkg/content/lazycat-injects/lzc-file-chooser-inject.js
+          params:
+            diskRoot: /_lzc/files/home
+            fallbackMime: application/octet-stream
+            locale: zh-CN
+            text:
+              openTitle: 打开
+              saveTitle: 保存
+              openLocal: 从本地打开
+              openLazyCat: 从懒猫微服打开
+              saveLocal: 保存至本地
+              saveLazyCat: 保存至懒猫微服
+              cancel: 取消
+            hooks:
+              fileSystemAccess: true
+              fileInput: true
+
+services:
+  aippt-web:
+    user: root
+    #@build if profile=dev
+    image: embed:aippt
+    #@build else
+    image: ghcr.io/itgo067/aippt:1.0.0
+    #@build end
+    environment:
+      - APP_DATA_DIRECTORY=/app_data
+      - TEMP_DIRECTORY=/tmp/aippt
+      - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
+      - MIGRATE_DATABASE_ON_STARTUP=true
+      - START_OLLAMA=false
+      - LAZYCAT_HEADER_AUTH=true
+      - MEM0_ENABLED=false
+      - BASE_URL=https://${LAZYCAT_APP_DOMAIN}
+      - NEXT_PUBLIC_FAST_API=
+      - CAN_CHANGE_KEYS=true
+      - DISABLE_ANONYMOUS_TRACKING=true
+    binds:
+      - /lzcapp/var/aippt:/app_data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -f http://127.0.0.1:80/api/v1/auth/status || exit 1
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 180s
