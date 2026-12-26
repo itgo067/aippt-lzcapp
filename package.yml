@@ -1,12 +1,11 @@
 package: cloud.lazycat.app.aippt
-version: 1.0.0
+version: 1.0.1
 name: AIPPT
 description: "AIPPT is a self-hosted AI presentation workspace for generating, editing, managing, and exporting editable PPT and PDF files."
 author: Cherzing
 license: Apache-2.0
 homepage: https://github.com/Cherzing/AIPPT
 min_os_version: 1.5.0
-
 locales:
   zh:
     name: AIPPT
@@ -16,13 +15,11 @@ locales:
     name: AIPPT
     description: "AIPPT is a self-hosted AI presentation platform with template-driven generation, browser editing, image replacement, PPTX/PDF export, and multi-provider model configuration."
     usage: "Lazycat account headers are used for passwordless access. Configure text, image, and search providers in Settings. Runtime data is stored in the app private directory."
-
 permissions:
   required:
     - net.internet
   optional:
     - net.lan
-
 unsupported_platforms:
   - ios
   - android
