@@ -33,7 +33,7 @@ services:
     #@build if profile=dev
     image: embed:aippt
     #@build else
-    image: ghcr.io/itgo067/aippt:1.0.0
+    image: registry.lazycat.cloud/u34886459/itgo067/aippt:1c72262d90c6ec5f
     #@build end
     environment:
       - APP_DATA_DIRECTORY=/app_data
