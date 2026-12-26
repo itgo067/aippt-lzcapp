@@ -30,11 +30,7 @@ application:
 services:
   aippt-web:
     user: root
-    #@build if profile=dev
-    image: embed:aippt
-    #@build else
     image: registry.lazycat.cloud/u34886459/itgo067/aippt:1c72262d90c6ec5f
-    #@build end
     environment:
       - APP_DATA_DIRECTORY=/app_data
       - TEMP_DIRECTORY=/tmp/aippt
